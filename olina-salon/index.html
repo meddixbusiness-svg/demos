@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Olina Salon – Website concept (demo)</title>
+<style>
+:root{--h0:url(img/h0.jpg);--h1:url(img/h1.jpg);--cut:url(img/cut.jpg);--blow:url(img/blow.jpg);--makeup:url(img/makeup.jpg);--barber:url(img/barber.jpg);--nails:url(img/nails.jpg);--wax:url(img/wax.jpg);--room:url(img/room.jpg);--tools:url(img/tools.jpg);--style:url(img/style.jpg);
+--sand:#f6efe6;--ink:#17312f;--teal:#0f5c58;--coral:#e8735a;--soft:#e9ddd0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sand);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* top */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(246,239,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.logo{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.45rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:.02em;transition:color .3s}
+.logo b{color:var(--coral)}
+.top.solid .logo{color:var(--ink)}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.7);border-radius:99px;overflow:hidden;transition:border-color .3s}
+.top.solid .lang{border-color:var(--ink)}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:.8rem;font-weight:700;color:#fff;letter-spacing:.06em}
+.top.solid .lang button{color:var(--ink)}
+.lang button.on{background:var(--coral);color:#fff!important}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:-4%;background:var(--h0) center/cover;animation:kb 18s ease-in-out infinite alternate}
+.hero .bg2{position:absolute;inset:-4%;background:var(--h1) center 30%/cover;opacity:0;animation:kb 18s ease-in-out infinite alternate,fadeA 14s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-2%)}}
+@keyframes fadeA{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.hero .anim{position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,#1d8a83,#0f5c58 45%,#082a28)}.hero .hair{position:absolute;left:0;top:4%;width:100%;height:62%}.wv{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600;animation:dw 3s cubic-bezier(.3,.6,.2,1) forwards,sway 6s ease-in-out infinite alternate}@keyframes sway{to{transform:translateY(16px) skewX(-4deg)}}.hero .sc{position:absolute;right:8%;top:16%;width:min(26vw,150px);animation:snip 6s ease-in-out infinite alternate}@keyframes snip{to{transform:translate(-40vw,8vh) rotate(-8deg)}}.spk i{position:absolute;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 3.2s ease-in-out infinite}.sc .b1,.sc .b2{transform-origin:60px 60px}.sc .b1{animation:s1 .7s ease-in-out infinite alternate}.sc .b2{animation:s2 .7s ease-in-out infinite alternate}@keyframes s1{from{transform:rotate(-16deg)}to{transform:rotate(3deg)}}@keyframes s2{from{transform:rotate(16deg)}to{transform:rotate(-3deg)}}@keyframes dw{to{stroke-dashoffset:0}}@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,29,.35) 0%,rgba(10,30,29,.15) 35%,rgba(10,30,29,.85) 100%)}
+.hero .in{position:relative;z-index:2;padding:0 22px 64px;max-width:1120px;margin:0 auto;width:100%}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 14px;border-radius:99px;opacity:0;animation:up .8s .2s forwards}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(232,115,90,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(232,115,90,0)}100%{box-shadow:0 0 0 0 rgba(232,115,90,0)}}
+.hero h1{font-size:clamp(2.6rem,9.5vw,5.6rem);line-height:1.02;margin:18px 0 10px}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.15s}
+@keyframes rise{to{transform:none}}
+.hero h1 .l .rot{display:inline-grid;color:var(--coral);font-style:italic}
+.rot b{grid-area:1/1;font-weight:600;opacity:0;transform:translateY(40%);animation:rotw 10s infinite}
+.rot b:nth-child(2){animation-delay:2.5s}.rot b:nth-child(3){animation-delay:5s}.rot b:nth-child(4){animation-delay:7.5s}
+@keyframes rotw{0%{opacity:0;transform:translateY(40%)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-40%)}}
+.hero p{max-width:520px;font-size:1.08rem;opacity:0;animation:up .8s .7s forwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;opacity:0;animation:up .8s .9s forwards}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.c{background:var(--coral);color:#fff}
+.btn.g{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn.d{background:var(--ink);color:#fff}
+.btn.o{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.scroll{position:absolute;z-index:2;left:50%;bottom:16px;width:22px;height:36px;border:2px solid rgba(255,255,255,.7);border-radius:12px;transform:translateX(-50%)}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:sc 1.6s infinite}
+@keyframes sc{to{transform:translate(-50%,12px);opacity:0}}
+/* ribbon of services */
+.tape{background:var(--teal);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.15rem}
+.tape div{display:inline-block;animation:mq 26s linear infinite}
+.tape span{margin:0 18px}.tape em{color:var(--coral);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* section heads */
+section{padding:80px 0}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--coral)}
+h2{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;margin:8px 0 14px}
+.lead{max-width:560px;color:#3c5553}
+/* reveal */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+/* finder */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:22px -2px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{all:unset;cursor:pointer;flex:none;padding:10px 16px;border-radius:99px;background:#fff;border:1.5px solid var(--soft);font-weight:700;font-size:.92rem;transition:background .25s,color .25s,border-color .25s}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:10px}
+.svc{position:relative;height:330px;border-radius:22px;overflow:hidden;cursor:pointer;background:#ddd;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.svc.hide{display:none}
+.svc.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(14px)}}
+.svc .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.svc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,30,29,.88));transition:background .4s}
+.svc .t{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;color:#fff;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.svc .t h3{font-size:1.5rem;line-height:1.1}
+.svc .t small{display:block;opacity:.85;font-size:.85rem;margin-top:4px}
+.svc .more{max-height:0;overflow:hidden;opacity:0;transition:max-height .45s,opacity .35s}
+.svc .more p{font-size:.92rem;margin:10px 0 12px;opacity:.95}
+.svc .more a{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:99px;font-size:.88rem;margin-right:6px}
+.svc .tag{position:absolute;top:14px;left:14px;z-index:2;background:rgba(255,255,255,.92);color:var(--ink);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.svc .plus{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:700;transition:transform .45s}
+.svc.open .ph{transform:scale(1.12)}
+.svc.open:after{background:linear-gradient(180deg,rgba(10,30,29,.25),rgba(10,30,29,.94) 60%)}
+.svc.open .more{max-height:220px;opacity:1}
+.svc.open .plus{transform:rotate(45deg)}
+/* split occasion */
+.occ{display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.occ{grid-template-columns:1.05fr 1fr}}
+.stack{position:relative;height:440px}
+.stack div{position:absolute;border-radius:24px;background-size:cover;background-position:center;box-shadow:0 22px 50px -20px rgba(10,30,29,.5)}
+.stack .a{left:0;top:0;width:68%;height:78%;background-image:var(--h1)}
+.stack .b{right:0;bottom:0;width:52%;height:58%;background-image:var(--style);border:6px solid var(--sand)}
+.stack .badge{left:46%;top:58%;width:110px;height:110px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:.78rem;letter-spacing:.08em;line-height:1.2;box-shadow:none;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.checks{list-style:none;margin:18px 0 24px;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+/* book */
+.book{background:var(--ink);color:#fff;border-radius:30px;padding:46px 24px;position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(232,115,90,.45),transparent 70%);right:-140px;top:-160px;animation:float 9s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(-60px,60px)}}
+.book h2{color:#fff}.book .lead{color:#cfe0de}
+.ways{position:relative;display:grid;gap:12px;margin-top:26px}
+@media(min-width:760px){.ways{grid-template-columns:repeat(3,1fr)}}
+.way{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;text-decoration:none;transition:background .25s,transform .25s}
+.way:active{transform:scale(.98)}
+.way:hover{background:rgba(255,255,255,.13)}
+.way .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--coral);display:grid;place-items:center;font-size:1.3rem}
+.way b{display:block;font-size:1.05rem}.way small{opacity:.75;word-break:break-all}
+/* visit */
+.visit{display:grid;gap:22px}
+@media(min-width:860px){.visit{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 10px 30px -18px rgba(10,30,29,.4)}
+.card h3{font-size:1.4rem;margin-bottom:8px}
+.note{background:#fff6e8;border:1px dashed #e0b87a;border-radius:14px;padding:12px 14px;font-size:.9rem;margin-top:14px}
+.mapc{border-radius:24px;min-height:260px;background:var(--room) center/cover;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.mapc:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,30,29,.85))}
+.mapc .pin{position:absolute;left:50%;top:34%;width:42px;height:42px;border-radius:50% 50% 50% 0;background:var(--coral);transform:translateX(-50%) rotate(-45deg);animation:bob 1.6s ease-in-out infinite;box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.mapc .pin:after{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-10px) rotate(-45deg)}}
+.mapc .in{position:relative;padding:22px;color:#fff;width:100%}
+footer{padding:40px 0 110px;font-size:.82rem;color:#55706d}
+footer a{color:inherit}
+.fab{position:fixed;right:16px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:1.5rem;text-decoration:none;box-shadow:0 12px 26px -8px rgba(232,115,90,.8);animation:ring 3s infinite}
+@keyframes ring{0%,80%,100%{transform:none}84%{transform:rotate(-14deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}}
+
+.reel{position:absolute;inset:0;overflow:hidden;background:#111}.reel .f{position:absolute;inset:0;background-size:cover;background-position:center}
+.reel .f.top{z-index:2}.reel .f.kb{animation:rkb 7s ease-out forwards}@keyframes rkb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.fx-stack .top{animation:rdrop .9s cubic-bezier(.3,1.35,.5,1) both}@keyframes rdrop{from{transform:translateY(-105%) scale(.92);box-shadow:0 40px 60px rgba(0,0,0,.5)}to{transform:none}}
+.fx-tray .top{animation:rtray .85s cubic-bezier(.2,.9,.3,1) both}@keyframes rtray{from{transform:translateX(110%) rotate(8deg)}to{transform:none}}
+.fx-bloom .top{animation:rbloom 1.6s cubic-bezier(.3,.7,.2,1) both}@keyframes rbloom{from{clip-path:circle(0% at 50% 65%);transform:scale(1.2) rotate(-4deg)}to{clip-path:circle(150% at 50% 65%);transform:none}}
+.fx-stitch .top{animation:rst 1.4s cubic-bezier(.6,0,.3,1) both}@keyframes rst{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.fx-stitch .seam{position:absolute;top:0;bottom:0;width:0;border-left:4px dashed #e8b36b;z-index:3;animation:rseam 1.4s cubic-bezier(.6,0,.3,1) both;filter:drop-shadow(0 0 6px rgba(0,0,0,.6))}@keyframes rseam{from{left:0}to{left:100%}}
+.reel .half{position:absolute;inset:0;background-size:cover;background-position:center;z-index:3;transition:transform 1.1s cubic-bezier(.5,0,.2,1),opacity 1.1s}
+.reel .half.a{clip-path:polygon(0 0,100% 0,0 100%)}.reel .half.b{clip-path:polygon(100% 0,100% 100%,0 100%)}
+.reel .half.go.a{transform:translate(-14%,-14%) rotate(-3deg);opacity:0}.reel .half.go.b{transform:translate(14%,14%) rotate(3deg);opacity:0}
+.reel .glint{position:absolute;left:-20%;top:50%;width:140%;height:3px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:rotate(-35deg) scaleX(0);z-index:4;animation:rgl .5s ease-out both}@keyframes rgl{to{transform:rotate(-35deg) scaleX(1);opacity:0}}
+.reel .sl{position:absolute;top:-10%;height:120%;background-size:cover;z-index:3;transform:skewX(-18deg) translateY(-110%);animation:rsl .7s cubic-bezier(.3,.8,.3,1) both}@keyframes rsl{to{transform:skewX(-18deg) translateY(0)}}
+.xsec{padding:64px 0}.xsec h2{margin-bottom:16px}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal img{flex:0 0 min(78%,340px);height:240px;object-fit:cover;border-radius:16px;scroll-snap-align:start}
+.faq details{border-bottom:1px solid rgba(127,127,127,.35);padding:14px 0}.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:"+";font-size:1.3rem;transition:transform .3s}.faq details[open] summary:after{transform:rotate(45deg)}.faq p{margin-top:8px;opacity:.85}
+.xnote{font-size:.8rem;opacity:.65;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.reel *{animation:none!important;transition:none!important}}
+</style><style id='demo-mark'>html,body{overflow-x:clip!important}.demo-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27320%27%20height%3D%27220%27%3E%3Ctext%20x%3D%27160%27%20y%3D%27125%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-30%20160%20110%29%27%20font-family%3D%27Arial%2CHelvetica%2Csans-serif%27%20font-size%3D%2758%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28128%2C128%2C128%2C0.16%29%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.10%29%27%20stroke-width%3D%271%27%3EDEMO%3C/text%3E%3C/svg%3E");background-repeat:repeat}.demo-sash{position:fixed;bottom:12px;left:-52px;z-index:2147483001;pointer-events:none;transform:rotate(45deg);background:#e11d2e;color:#fff;font:900 10px/1 Arial,Helvetica,sans-serif;letter-spacing:.25em;padding:6px 54px;box-shadow:0 3px 10px rgba(0,0,0,.35)}.demo-bar{position:relative;z-index:2147482999;background:#111;color:#fff;font:600 12px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:7px 12px;letter-spacing:.02em}.demo-bar b{background:#e11d2e;padding:2px 7px;border-radius:3px;margin-right:6px;letter-spacing:.15em}</style></head>
+<body><div class='demo-bar'><b>DEMO</b>Website concept by MeddixBusiness &ndash; not the official website. Photos are sample images.</div><div class='demo-wm' aria-hidden='true'></div><div class='demo-sash' aria-hidden='true'>DEMO</div>
+<header class="top" id="top">
+  <a class="logo" href="#">Olina<b>.</b></a>
+  <div class="lang" role="group" aria-label="Language"><button class="on" data-l="en">EN</button><button data-l="es">ES</button></div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="reel fx-cut" data-fx="cut" data-i='["img/h0.jpg", "img/cut.jpg", "img/style.jpg", "img/h1.jpg"]' role="img" aria-label="Sample photos"></div>
+  <div class="in">
+    <span class="kick"><i></i><span data-en="Hair · Makeup · Nails · Sanger, CA" data-es="Cabello · Maquillaje · Uñas · Sanger, CA">Hair · Makeup · Nails · Sanger, CA</span></span>
+    <h1><span class="l"><span data-en="Feel beautiful," data-es="Siéntete bella,">Feel beautiful,</span></span><span class="l"><span><span class="rot"><b data-en="balayage." data-es="balayage.">balayage.</b><b data-en="blowouts." data-es="secados.">blowouts.</b><b data-en="bridal." data-es="novias.">bridal.</b><b data-en="nails." data-es="uñas.">nails.</b></span></span></span></h1>
+    <p data-en="Cuts, color, makeup and more on Academy Avenue in Sanger. Call, text or email us to book your appointment." data-es="Cortes, color, maquillaje y más en Academy Avenue en Sanger. Llámanos, escríbenos o mándanos un correo para tu cita.">Cuts, color, makeup and more on Academy Avenue in Sanger. Call, text or email us to book your appointment.</p>
+    <div class="cta">
+      <a class="btn c" href="tel:+15599708812">☎ <span data-en="Call to book" data-es="Llamar para cita">Call to book</span></a>
+      <a class="btn g" href="#services" data-en="See services" data-es="Ver servicios">See services</a>
+    </div>
+  </div>
+  <div class="scroll"></div>
+</section>
+
+<div class="tape" aria-hidden="true"><div>
+<span>Cut</span><em>✦</em><span>Color</span><em>✦</em><span>Ombré</span><em>✦</em><span>Balayage</span><em>✦</em><span>Blowout</span><em>✦</em><span>Perm</span><em>✦</em><span>Makeup</span><em>✦</em><span>Barber</span><em>✦</em><span>Waxing</span><em>✦</em><span>Manicure</span><em>✦</em><span>Bridal</span><em>✦</em>
+<span>Cut</span><em>✦</em><span>Color</span><em>✦</em><span>Ombré</span><em>✦</em><span>Balayage</span><em>✦</em><span>Blowout</span><em>✦</em><span>Perm</span><em>✦</em><span>Makeup</span><em>✦</em><span>Barber</span><em>✦</em><span>Waxing</span><em>✦</em><span>Manicure</span><em>✦</em><span>Bridal</span><em>✦</em>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div data-r><span class="eyebrow" data-en="Services" data-es="Servicios">Services</span>
+  <h2 data-en="Find your next look" data-es="Encuentra tu nuevo look">Find your next look</h2>
+  <p class="lead" data-en="Pick a category, then tap a card to ask about it." data-es="Elige una categoría y toca una tarjeta para preguntar.">Pick a category, then tap a card to ask about it.</p></div>
+  <div class="chips" id="chips">
+    <button class="on" data-f="all" data-en="All" data-es="Todo">All</button>
+    <button data-f="hair" data-en="Hair" data-es="Cabello">Hair</button>
+    <button data-f="color" data-en="Color" data-es="Color">Color</button>
+    <button data-f="event" data-en="Makeup & events" data-es="Maquillaje y eventos">Makeup &amp; events</button>
+    <button data-f="care" data-en="Nails & waxing" data-es="Uñas y depilación">Nails &amp; waxing</button>
+  </div>
+  <div class="grid" id="grid"><article class="svc" data-c="hair" data-r><div class="ph" style="background-image:var(--cut)"></div><span class="tag" data-en="Hair" data-es="Cabello">Hair</span><span class="plus">+</span><div class="t"><h3 data-en="Cut & style" data-es="Corte y peinado">Cut & style</h3><small data-en="Women's, men's and kids' cuts" data-es="Cortes para mujer, hombre y niños">Women's, men's and kids' cuts</small><div class="more"><p data-en="A fresh cut and finish styled the way you like to wear it." data-es="Un corte fresco y peinado como te gusta.">A fresh cut and finish styled the way you like to wear it.</p><a href="tel:+15599708812" data-en="Call" data-es="Llamar">Call</a><a href="mailto:olinasalon1@gmail.com?subject=Appointment%20request%3A%20Cut%20%26%20style" data-en="Email us" data-es="Escríbenos">Email us</a></div></div></article>
+<article class="svc" data-c="color" data-r><div class="ph" style="background-image:var(--tools)"></div><span class="tag" data-en="Color" data-es="Color">Color</span><span class="plus">+</span><div class="t"><h3 data-en="Color, ombré & balayage" data-es="Color, ombré y balayage">Color, ombré & balayage</h3><small data-en="Soft blends to bold changes" data-es="De tonos suaves a cambios atrevidos">Soft blends to bold changes</small><div class="more"><p data-en="Tell us the look you want and we'll plan the color with you." data-es="Cuéntanos el look que quieres y planeamos el color contigo.">Tell us the look you want and we'll plan the color with you.</p><a href="tel:+15599708812" data-en="Call" data-es="Llamar">Call</a><a href="mailto:olinasalon1@gmail.com?subject=Appointment%20request%3A%20Color%2C%20ombr%C3%A9%20%26%20balayage" data-en="Email us" data-es="Escríbenos">Email us</a></div></div></article>
+<article class="svc" data-c="hair" data-r><div class="ph" style="background-image:var(--blow)"></div><span class="tag" data-en="Hair" data-es="Cabello">Hair</span><span class="plus">+</span><div class="t"><h3 data-en="Blowout" data-es="Secado y peinado">Blowout</h3><small data-en="Smooth, full, ready to go" data-es="Liso, con volumen, lista para salir">Smooth, full, ready to go</small><div class="more"><p data-en="A blowout for work, a night out or just because." data-es="Un secado para el trabajo, una salida o porque sí.">A blowout for work, a night out or just because.</p><a href="tel:+15599708812" data-en="Call" data-es="Llamar">Call</a><a href="mailto:olinasalon1@gmail.com?subject=Appointment%20request%3A%20Blowout" data-en="Email us" data-es="Escríbenos">Email us</a></div></div></article>
+<article class="svc" data-c="hair" data-r><div class="ph" style="background-image:var(--room)"></div><span class="tag" data-en="Hair" data-es="Cabello">Hair</span><span class="plus">+</span><div class="t"><h3 data-en="Perm & hair treatment" data-es="Permanente y tratamiento">Perm & hair treatment</h3><small data-en="Curl, shine and repair" data-es="Rizos, brillo y reparación">Curl, shine and repair</small><div class="more"><p data-en="Perms and treatments to bring back shine and strength." data-es="Permanentes y tratamientos para devolver brillo y fuerza.">Perms and treatments to bring back shine and strength.</p><a href="tel:+15599708812" data-en="Call" data-es="Llamar">Call</a><a href="mailto:olinasalon1@gmail.com?subject=Appointment%20request%3A%20Perm%20%26%20hair%20treatment" data-en="Email us" data-es="Escríbenos">Email us</a></div></div></article>
+<article class="svc" data-c="hair" data-r><div class="ph" style="background-image:var(--barber)"></div><span class="tag" data-en="Hair" data-es="Cabello">Hair</span><span class="plus">+</span><div class="t"><h3 data-en="Barber haircut" data-es="Corte de barbero">Barber haircut</h3><small data-en="Clean fades and classic cuts" data-es="Fades limpios y cortes clásicos">Clean fades and classic cuts</small><div class="more"><p data-en="Barber cuts for men and boys." data-es="Cortes de barbero para hombres y niños.">Barber cuts for men and boys.</p><a href="tel:+15599708812" data-en="Call" data-es="Llamar">Call</a><a href="mailto:olinasalon1@gmail.com?subject=Appointment%20request%3A%20Barber%20haircut" data-en="Email us" data-es="Escríbenos">Email us</a></div></div></article>
+<article class="svc" data-c="event" data-r><div class="ph" style="background-image:var(--makeup)"></div><span class="tag" data-en="Events" data-es="Eventos">Events</span><span class="plus">+</span><div class="t"><h3 data-en="Makeup" data-es="Maquillaje">Makeup</h3><small data-en="Natural or full glam" data-es="Natural o glamour total">Natural or full glam</small><div class="more"><p data-en="Makeup for weddings, parties and photos." data-es="Maquillaje para bodas, fiestas y fotos.">Makeup for weddings, parties and photos.</p><a href="tel:+15599708812" data-en="Call" data-es="Llamar">Call</a><a href="mailto:olinasalon1@gmail.com?subject=Appointment%20request%3A%20Makeup" data-en="Email us" data-es="Escríbenos">Email us</a></div></div></article>
+<article class="svc" data-c="care" data-r><div class="ph" style="background-image:var(--wax)"></div><span class="tag" data-en="Care" data-es="Cuidado">Care</span><span class="plus">+</span><div class="t"><h3 data-en="Waxing" data-es="Depilación con cera">Waxing</h3><small data-en="Brows, face and more" data-es="Cejas, rostro y más">Brows, face and more</small><div class="more"><p data-en="Quick, clean waxing services." data-es="Depilación rápida y limpia.">Quick, clean waxing services.</p><a href="tel:+15599708812" data-en="Call" data-es="Llamar">Call</a><a href="mailto:olinasalon1@gmail.com?subject=Appointment%20request%3A%20Waxing" data-en="Email us" data-es="Escríbenos">Email us</a></div></div></article>
+<article class="svc" data-c="care" data-r><div class="ph" style="background-image:var(--nails)"></div><span class="tag" data-en="Nails" data-es="Uñas">Nails</span><span class="plus">+</span><div class="t"><h3 data-en="Manicure" data-es="Manicure">Manicure</h3><small data-en="Neat, polished hands" data-es="Manos cuidadas y pulidas">Neat, polished hands</small><div class="more"><p data-en="A manicure to finish your look." data-es="Un manicure para completar tu look.">A manicure to finish your look.</p><a href="tel:+15599708812" data-en="Call" data-es="Llamar">Call</a><a href="mailto:olinasalon1@gmail.com?subject=Appointment%20request%3A%20Manicure" data-en="Email us" data-es="Escríbenos">Email us</a></div></div></article></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap occ">
+  <div class="stack" data-r><div class="a"></div><div class="b"></div><div class="badge"><span data-en="WEDDINGS<br>& SPECIAL<br>DAYS" data-es="BODAS<br>Y DÍAS<br>ESPECIALES">WEDDINGS<br>&amp; SPECIAL<br>DAYS</span></div></div>
+  <div data-r>
+    <span class="eyebrow" data-en="Big day?" data-es="¿Día especial?">Big day?</span>
+    <h2 data-en="Hair & makeup for your wedding or event" data-es="Peinado y maquillaje para tu boda o evento">Hair &amp; makeup for your wedding or event</h2>
+    <ul class="checks">
+      <li data-en="Wedding hair and makeup" data-es="Peinado y maquillaje de novia">Wedding hair and makeup</li>
+      <li data-en="Special-occasion styles: quinceañeras, proms, parties" data-es="Peinados para quinceañeras, graduaciones y fiestas">Special-occasion styles: quinceañeras, proms, parties</li>
+      <li data-en="Ask for a date early. Weekends fill up fast." data-es="Reserva con tiempo. Los fines de semana se llenan rápido.">Ask for a date early. Weekends fill up fast.</li>
+    </ul>
+    <a class="btn d" href="mailto:olinasalon1@gmail.com?subject=Wedding%20%2F%20event%20hair%20and%20makeup" data-en="Ask about your date" data-es="Pregunta por tu fecha">Ask about your date</a>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="book" data-r>
+  <span class="eyebrow" data-en="Book" data-es="Citas">Book</span>
+  <h2 data-en="Three easy ways to book" data-es="Tres formas fáciles de reservar">Three easy ways to book</h2>
+  <p class="lead" data-en="Choose what's easiest for you. We'll confirm your time." data-es="Elige lo más fácil para ti. Te confirmamos la hora.">Choose what's easiest for you. We'll confirm your time.</p>
+  <div class="ways">
+    <a class="way" href="tel:+15599708812"><span class="ic">☎</span><span><b data-en="Call" data-es="Llamar">Call</b><small>(559) 970-8812</small></span></a>
+    <a class="way" href="sms:+15599708812"><span class="ic">💬</span><span><b data-en="Text" data-es="Mensaje">Text</b><small>(559) 970-8812</small></span></a>
+    <a class="way" href="mailto:olinasalon1@gmail.com?subject=Appointment%20request"><span class="ic">✉</span><span><b>Email</b><small>olinasalon1@gmail.com</small></span></a>
+  </div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap visit">
+  <div class="card" data-r>
+    <span class="eyebrow" data-en="Visit" data-es="Visítanos">Visit</span>
+    <h3>1501 Academy Avenue, Suite 105<br>Sanger, CA 93657</h3>
+    <p data-en="Walk-ins depend on the day. Calling ahead is best." data-es="Depende del día si atendemos sin cita. Mejor llama antes.">Walk-ins depend on the day. Calling ahead is best.</p>
+    <div class="note"><b data-en="Hours:" data-es="Horario:">Hours:</b> <span data-en="please call to confirm current hours." data-es="llama para confirmar el horario actual.">please call to confirm current hours.</span><br><small data-en="(Demo note: hours were not confirmed with the salon.)" data-es="(Nota de demo: el horario no fue confirmado con el salón.)">(Demo note: hours were not confirmed with the salon.)</small></div>
+    <p style="margin-top:16px"><a class="btn o" href="https://www.instagram.com/olinasalon/" rel="noopener" target="_blank">Instagram @olinasalon</a></p>
+  </div>
+  <a class="mapc" data-r href="https://www.google.com/maps/search/?api=1&query=Olina%20Salon%2C%201501%20Academy%20Ave%20Suite%20105%2C%20Sanger%2C%20CA%2093657" target="_blank" rel="noopener" style="text-decoration:none">
+    <span class="pin"></span>
+    <span class="in"><b class="serif" style="font-size:1.4rem;display:block" data-en="Get directions" data-es="Cómo llegar">Get directions</b><span data-en="Open in Google Maps →" data-es="Abrir en Google Maps →">Open in Google Maps →</span></span>
+  </a>
+</div></section>
+
+<section class="xsec"><div class="wrap"><h2>Gallery</h2><div class="gal"><img loading="lazy" src="img/barber.jpg" alt="Sample photo"><img loading="lazy" src="img/blow.jpg" alt="Sample photo"><img loading="lazy" src="img/cut.jpg" alt="Sample photo"><img loading="lazy" src="img/g1.jpg" alt="Sample photo"><img loading="lazy" src="img/g2.jpg" alt="Sample photo"><img loading="lazy" src="img/g4.jpg" alt="Sample photo"><img loading="lazy" src="img/g5.jpg" alt="Sample photo"><img loading="lazy" src="img/h0.jpg" alt="Sample photo"><img loading="lazy" src="img/h1.jpg" alt="Sample photo"></div><p class="xnote">Sample stock photos (CC0) – not photos of this business.</p></div></section><section class="xsec"><div class="wrap faq"><h2>Questions</h2><details><summary>How do I book?</summary><p>Call, text or email the salon – you will get an answer directly from the team.</p></details><details><summary>What services do you offer?</summary><p>Hair, makeup, nails and waxing.</p></details><details><summary>Do you do wedding hair and makeup?</summary><p>Yes – ask about bridal and group appointments early.</p></details><details><summary>Do you speak Spanish?</summary><p>Yes, the team speaks English and Spanish.</p></details></div></section><footer><div class="wrap">
+  <p><b>Olina Salon</b> · 1501 Academy Ave Suite 105, Sanger, CA 93657 · <a href="tel:+15599708812">(559) 970-8812</a> · <a href="mailto:olinasalon1@gmail.com">olinasalon1@gmail.com</a></p>
+  <p style="margin-top:10px">Website concept by MeddixBusiness – not the official website of Olina Salon. Photos are sample stock images (CC0, via Openverse), not photos of the salon.</p>
+</div></footer>
+
+<a class="fab" href="tel:+15599708812" aria-label="Call Olina Salon">☎</a>
+
+<script>
+document.documentElement.classList.add('js');
+var top_=document.getElementById('top'),bar_=document.querySelector('.demo-bar');
+function hdr(){var o=bar_?Math.max(0,bar_.offsetHeight-scrollY):0;top_.style.top=o+'px';top_.classList.toggle('solid',scrollY>60)}
+addEventListener('scroll',hdr,{passive:true});addEventListener('resize',hdr);hdr();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)});
+// filter
+var chips=document.querySelectorAll('#chips button'),cards=document.querySelectorAll('.svc');
+chips.forEach(function(b){b.addEventListener('click',function(){
+  chips.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  var f=b.dataset.f,i=0;
+  cards.forEach(function(c){var show=f==='all'||c.dataset.c.indexOf(f)>-1;c.classList.remove('open');
+    if(show){c.classList.remove('hide');c.classList.remove('pop');void c.offsetWidth;c.style.animationDelay=(i++*60)+'ms';c.classList.add('pop')}else{c.classList.add('hide')}});
+})});
+cards.forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;var o=c.classList.contains('open');cards.forEach(function(x){x.classList.remove('open')});if(!o)c.classList.add('open')})});
+// language
+var L='en';
+function setL(l){L=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l)});
+  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setL(b.dataset.l)})});
+</script>
+<script>
+document.querySelectorAll('.reel').forEach(function(R){var L=JSON.parse(R.dataset.i),fx=R.dataset.fx,i=0;
+function f(u,c){var d=document.createElement('div');d.className='f '+(c||'');d.style.backgroundImage='url('+u+')';return d}
+R.appendChild(f(L[0],'kb'));
+function step(){var prev=L[i];i=(i+1)%L.length;var nu=L[i],old=R.querySelectorAll('.f');
+ if(fx==='cut'){var b=f(nu,'kb');R.insertBefore(b,R.firstChild);['a','b'].forEach(function(s){var h=document.createElement('div');h.className='half '+s;h.style.backgroundImage='url('+prev+')';R.appendChild(h);requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('go')})});setTimeout(function(){h.remove()},1300)});
+  var g=document.createElement('div');g.className='glint';R.appendChild(g);setTimeout(function(){g.remove()},600);old.forEach(function(o){setTimeout(function(){o.remove()},1200)});return}
+ if(fx==='slats'){var n=7;for(var k=0;k<n;k++){var s=document.createElement('div');s.className='sl';s.style.left=(k*100/n-6)+'%';s.style.width=(100/n+12)+'%';s.style.backgroundImage='url('+nu+')';s.style.backgroundSize=R.offsetWidth*1.3+'px auto';s.style.backgroundPosition=(-(k*R.offsetWidth/n))+'px center';s.style.animationDelay=(k*.08)+'s';R.appendChild(s)}
+  setTimeout(function(){R.querySelectorAll('.sl').forEach(function(x){x.remove()});old.forEach(function(o){o.remove()});R.appendChild(f(nu))},1300);return}
+ var t=f(nu,'top');R.appendChild(t);if(fx==='stitch'){var sm=document.createElement('div');sm.className='seam';R.appendChild(sm);setTimeout(function(){sm.remove()},1500)}
+ setTimeout(function(){old.forEach(function(o){o.remove()});t.classList.remove('top');t.classList.add('kb')},1700)}
+setInterval(step,3600)});
+</script></body></html>
